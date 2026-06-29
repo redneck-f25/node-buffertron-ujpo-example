@@ -1,0 +1,9 @@
+{
+  "license": "ISC",
+  "author": "Daniel Hammerschmidt <daniel.hammerschmidt@bitctrl.de>",
+  "type": "module",
+  "main": "main.js",
+  "dependencies": {
+    "buffertron-ujpo": "github:redneck-f25/node-buffertron-ujpo"
+  }
+}
