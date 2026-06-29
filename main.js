@@ -27,10 +27,9 @@ const config = {
 
 const logger = createLogger(`${process.pid}`);
 
-const receiver = createReceiver(config.receiver, () => {
-  const address = receiver.address();
-  logger.log(`Buffertron Receiver listening at ${address.address}:${address.port}`);
-});
+const receiver = await createReceiver(config.receiver);
+const receiverAddress = receiver.address();
+logger.log(`Buffertron Receiver listening at ${receiverAddress.address}:${receiverAddress.port}`);
 
 receiver.on('data', (messageCounter, timestamp, datasets, data, encodedData, encoding) => {
   if (datasets.length === 0) {
@@ -44,7 +43,6 @@ receiver.on('data', (messageCounter, timestamp, datasets, data, encodedData, enc
   }
 });
 
-const gateway = createGateway(config.gateway, () => {
-  const address = receiver.address();
-  logger.log(`Buffertron Gateway listening at ${address.address}:${address.port}/udp`);
-});
+const gateway = await createGateway(config.gateway);
+const gatewayAddress = gateway.address();
+logger.log(`Buffertron Gateway listening at ${gatewayAddress.address}:${gatewayAddress.port}/udp`);
